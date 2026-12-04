@@ -1,0 +1,15 @@
+/* Overview page listing the ten concepts (review document; tokens only) */
+.ov{ padding-bottom:var(--s-10) }
+.ov__top{ display:flex; justify-content:space-between; align-items:center; gap:24px; padding-block:var(--s-6) }
+.ov__logo{ height:24px; width:auto }
+.ov h1{ margin-top:var(--s-8); font:200 var(--t-h1)/1.02 var(--font-display); letter-spacing:-.04em } .ov h1 b{ font-weight:500 }
+.ov__lead{ max-width:60ch; margin-top:var(--s-5); font-size:var(--t-lead); line-height:1.45; color:var(--ink-2) }
+.ov__grid{ display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:var(--s-4); margin-top:var(--s-8) }
+.ov__card{ display:grid; align-content:start; gap:var(--s-4); padding:clamp(20px, 3vw, 36px); border-radius:var(--r-1); box-shadow:inset 0 0 0 1px var(--line) }
+.ov__card h2{ font:300 clamp(24px, 1rem + 1vw, 32px)/1.1 var(--font-display); letter-spacing:-.03em }
+.ov__head{ padding:var(--s-5) 0; border-block:1px solid var(--line); font:200 clamp(30px, 1.2rem + 2.4vw, 56px)/1.02 var(--font-display); letter-spacing:-.045em }
+.ov__card dl{ display:grid; gap:12px; margin:0 } .ov__card dl div{ display:grid; grid-template-columns:76px minmax(0, 1fr); gap:12px; font-size:15px; line-height:1.45 }
+.ov__card dt{ color:var(--mute) } .ov__card dd{ margin:0; color:var(--ink-2) }
+.ov__card .btn,.ov__card .chip{ justify-self:start; margin-top:var(--s-3) }
+@media (max-width: 860px){ .ov__grid{ grid-template-columns:minmax(0, 1fr) } .ov__top{ flex-direction:column; align-items:flex-start } }
+@media (min-width: 1100px){ .ov__grid--3{ grid-template-columns:repeat(3, minmax(0, 1fr)) } }

@@ -1,0 +1,22 @@
+/* Review-only chrome: the concept switcher bar and the overview page. Not part of the site design. Tokens only. */
+.rv{ position:fixed; left:50%; bottom:14px; transform:translateX(-50%); z-index:70; display:flex; align-items:center; gap:2px; padding:4px; border-radius:var(--r-pill); background:var(--ink); color:var(--white);
+  font:500 12px/1 var(--font-text); white-space:nowrap; box-shadow:0 6px 24px color-mix(in srgb, var(--black) 28%, transparent) }
+.rv a{ display:grid; place-items:center; min-width:32px; height:32px; padding:0 10px; border-radius:var(--r-pill) }
+.rv a:hover{ background:color-mix(in srgb, var(--white) 16%, transparent) }
+.ov{ padding-bottom:var(--s-10) }
+.ov__top{ display:flex; justify-content:space-between; align-items:center; gap:24px; padding-block:var(--s-6) }
+.ov__logo{ height:24px; width:auto }
+.ov main > .h1{ margin-top:var(--s-8) }
+.ov__lead{ max-width:52ch; margin-top:var(--s-5) }
+.ov__grid{ display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:var(--s-4); margin-top:var(--s-8) }
+.ov__card{ display:grid; align-content:start; gap:var(--s-4); padding:clamp(20px, 3vw, 36px); border-radius:var(--r-1); background:var(--paper) }
+.ov__card h2{ font:300 clamp(24px, 1rem + 1vw, 32px)/1.1 var(--font-display); letter-spacing:-.03em }
+.ov__head{ padding:var(--s-5) 0; border-block:1px solid var(--line); font:200 clamp(34px, 1.2rem + 3vw, 64px)/1 var(--font-display); letter-spacing:-.045em } .ov__head b{ font-weight:500 }
+.ov__head--ta{ font-family:var(--font-tamil); letter-spacing:-.01em; line-height:1.25 }
+.ov__card dl{ display:grid; gap:12px; margin:0 } .ov__card dl div{ display:grid; grid-template-columns:76px minmax(0, 1fr); gap:12px; font-size:15px; line-height:1.45 }
+.ov__card dt{ color:var(--mute) } .ov__card dd{ margin:0; color:var(--ink-2) }
+.ov__order{ display:flex; flex-wrap:wrap; gap:6px; margin:0; padding:0; list-style:none; counter-reset:o }
+.ov__order li{ counter-increment:o; padding:5px 10px; border-radius:var(--r-pill); background:var(--white); font-size:13px; line-height:1.2 }
+.ov__order li::before{ content:counter(o) " "; color:var(--mute) }
+.ov__card .btn{ justify-self:start; margin-top:var(--s-3) }
+@media (max-width: 860px){ .ov__grid{ grid-template-columns:minmax(0, 1fr) } .ov__top{ flex-direction:column; align-items:flex-start } }

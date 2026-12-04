@@ -1,0 +1,380 @@
+/* ==========================================================================
+   ZION FILMS · OPTION 4 · MARQUEE (built on Premiere)                "Rooted in Tamil."
+   A dark cinema hall where the pictures do the talking. Neutral near-black,
+   white type, one tiny warm accent (--key-glow). Left-aligned, lower-third type.
+   Signature: full-bleed stills and a sideways strip of frames.
+
+   Colours come only from tokens.css. Every rule is scoped under body.c11.
+   Page order: hero · strip of stills · films · statement · partners · new voices · footer
+   ========================================================================== */
+body.c11{
+  --bg:var(--ink); --fg:var(--white);
+  --fg-2:color-mix(in oklch, var(--white) 74%, var(--ink));       /* supporting copy: neutral, never beige */
+  --fg-mute:color-mix(in oklch, var(--white) 54%, var(--ink));    /* labels and captions */
+  --rule:color-mix(in srgb, var(--white) 16%, transparent);       /* hairlines on the dark */
+  --panel:color-mix(in oklch, var(--ink) 93%, var(--white));      /* film panels: one step up from the hall */
+  --accent:var(--key-glow); --on-accent:var(--ink);
+  --nav-h:72px;
+  background:var(--ink); color:var(--white);
+}
+body.c11 :focus-visible{ outline-color:var(--key-glow) }
+body.c11 h1, body.c11 h2, body.c11 h3{ font-family:var(--font-display); font-weight:200; line-height:1; letter-spacing:-.04em }
+body.c11 h1 b, body.c11 h2 b, body.c11 h3 b{ font-weight:500 }
+body.c11 [data-split] > div{ padding-bottom:.16em; margin-bottom:-.16em }   /* line masks: keep descenders whole */
+body.c11 .frame{ background:var(--panel) }
+body.c11 .chip{ color:var(--white); background:color-mix(in srgb, var(--ink) 36%, transparent); -webkit-backdrop-filter:blur(12px); backdrop-filter:blur(12px) }
+body.c11 .chip--quiet .dot{ background:transparent; box-shadow:inset 0 0 0 1.5px var(--fg-2) }
+body.c11 .btn svg{ flex:none }
+body.c11 .btn .arrow{ width:14px }
+
+/* ---------- Nav: transparent over the picture, a dark glass once you scroll ---------- */
+body.c11 .nav{ position:fixed; inset:0 0 auto 0; z-index:60; display:flex; align-items:center; gap:var(--s-6); height:var(--nav-h); padding-inline:var(--gutter); color:var(--white);
+  transition:background-color var(--dur-3) var(--ease-out), box-shadow var(--dur-3) var(--ease-out) }
+body.c11 .nav.is-scrolled{ background:color-mix(in srgb, var(--ink) 76%, transparent); -webkit-backdrop-filter:saturate(140%) blur(18px); backdrop-filter:saturate(140%) blur(18px); box-shadow:0 1px 0 var(--rule) }
+body.c11 .nav__logo{ display:inline-flex; align-items:center; min-height:44px; margin-right:auto }
+body.c11 .nav__logo svg{ flex:none; height:26px; width:auto }
+body.c11 .nav__links{ display:flex; align-items:center; gap:clamp(20px, 2.6vw, 40px) }
+body.c11 .nav__links a{ display:inline-flex; align-items:center; min-height:44px; font:500 14px/1 var(--font-text); color:var(--fg-2); transition:color var(--dur-2) }
+body.c11 .nav__links a:hover{ color:var(--white) }
+
+/* ---------- Round play button ---------- */
+body.c11 .play{ display:inline-flex; align-items:center; gap:var(--s-4); min-height:44px; font:500 14px/1 var(--font-text); letter-spacing:.01em; color:var(--white) }
+body.c11 .play__disc{ --d:64px; position:relative; flex:none; display:grid; place-items:center; width:var(--d); height:var(--d); border-radius:var(--r-pill); color:var(--white);
+  background:color-mix(in srgb, var(--white) 12%, transparent); box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--white) 60%, transparent);
+  -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px);
+  transition:background-color var(--dur-2), color var(--dur-2), transform var(--dur-3) var(--ease-out) }
+body.c11 .play__disc svg{ width:calc(var(--d) * .19); height:auto; margin-left:calc(var(--d) * .04) }
+body.c11 .play__disc::after{ content:""; position:absolute; inset:0; border-radius:inherit; pointer-events:none; box-shadow:0 0 0 1px color-mix(in srgb, var(--white) 55%, transparent); animation:c11-pulse 3s var(--ease-out) infinite }
+body.c11 .play:hover .play__disc, body.c11 [data-trailer]:hover > .play__disc{ background:var(--white); color:var(--ink); transform:scale(1.06) }
+@keyframes c11-pulse{ from{ transform:scale(1); opacity:.7 } to{ transform:scale(1.6); opacity:0 } }
+
+/* ---------- 1. Hero: one still, edge to edge ---------- */
+body.c11 .hero{ position:relative; isolation:isolate; display:flex; flex-direction:column; justify-content:flex-end; overflow:hidden;
+  min-height:100vh; min-height:max(100svh, calc(100vw * 9 / 21)); padding-top:var(--nav-h) }
+body.c11 .hero__media{ position:absolute; inset:0; z-index:-1; background:var(--ink) }
+body.c11 .hero::after{ content:""; position:absolute; inset:0; z-index:-1; pointer-events:none; background:      /* fixed over the still: nav shade on top, fade into the hall below */
+  linear-gradient(to bottom, color-mix(in srgb, var(--ink) 50%, transparent), transparent 20%),
+  linear-gradient(to top, var(--ink) 0%, color-mix(in srgb, var(--ink) 90%, transparent) 10%, color-mix(in srgb, var(--ink) 62%, transparent) 24%, color-mix(in srgb, var(--ink) 28%, transparent) 38%, color-mix(in srgb, var(--ink) 8%, transparent) 50%, transparent 58%) }
+body.c11 .hero__body{ position:relative; display:grid; grid-template-columns:minmax(0, 1fr) auto; align-items:end; gap:var(--s-5) var(--s-6); padding:var(--s-8) var(--gutter) clamp(56px, 8vh, 80px) }
+body.c11 .hero__title{ grid-column:1 / -1; grid-row:2; margin-left:-.04em; font-size:clamp(56px, 9.4vw, 176px); line-height:.98; letter-spacing:-.045em }
+body.c11 .hero__meta{ grid-column:1; grid-row:1; display:flex; flex-wrap:wrap; align-items:center; gap:var(--s-3) var(--s-4) }
+body.c11 .hero__meta .label{ color:var(--fg-2) }
+body.c11 .hero__play{ grid-column:2; grid-row:1; flex-direction:row-reverse }
+body.c11 .hero__play .play__disc{ --d:clamp(72px, 12vh, 108px) }
+
+/* Tall and square screens: the still stays landscape (never a portrait crop), the words sit under it */
+@media (max-aspect-ratio: 4/3){
+  body.c11 .hero{ display:block; min-height:0; padding-top:0 }
+  body.c11 .hero__media{ position:relative; inset:auto; z-index:0; aspect-ratio:4 / 3 }
+  body.c11 .hero::after{ inset:0 0 auto; z-index:0; aspect-ratio:4 / 3 }
+  body.c11 .hero__body{ z-index:1; grid-template-columns:minmax(0, 1fr); margin-top:calc(-1 * clamp(44px, 12vw, 112px)); padding-top:0; padding-bottom:var(--s-7) }
+  body.c11 .hero__title{ font-size:clamp(56px, 17vw, 132px) }
+  body.c11 .hero__play{ grid-column:1; grid-row:3; justify-self:start; flex-direction:row; margin-top:var(--s-2) }
+  body.c11 .hero__play .play__disc{ --d:64px }
+}
+
+/* ---------- 2. The strip: frames from With Love ---------- */
+/* Default (phones, no script, reduced motion): a native sideways scroll with snap.
+   Script adds .is-pinned on wide screens: the stage pins and the rail slides as you scroll down. */
+body.c11 .reel{ position:relative }
+body.c11 .reel__stage{ position:relative; padding-block:var(--s-8) var(--s-9) }
+body.c11 .reel__intro{ display:grid; justify-items:start; gap:var(--s-4); margin-bottom:var(--s-6); padding-inline:var(--gutter) }
+body.c11 .reel__title{ font-size:clamp(38px, 9.4vw, 68px) }
+body.c11 .reel__hint{ display:none; align-items:center; gap:var(--s-3); margin-top:var(--s-4); color:var(--fg-mute) }
+body.c11 .reel__hint svg{ width:56px; height:auto; overflow:visible }
+body.c11 .reel__view{ overflow-x:auto; overflow-y:hidden; overscroll-behavior-x:contain; scroll-snap-type:x mandatory; scroll-padding-inline:var(--gutter); scrollbar-width:none }
+body.c11 .reel__view::-webkit-scrollbar{ display:none }
+body.c11 .reel__track{ --fh:clamp(200px, 60vw, 420px); display:flex; align-items:flex-start; gap:var(--s-3); width:max-content; padding-inline:var(--gutter) }
+body.c11 .shot{ --ar:4 / 3; flex:none; width:calc(var(--fh) * var(--ar)); scroll-snap-align:start }
+body.c11 .shot--tall{ --ar:4 / 5 }
+body.c11 .shot .frame{ aspect-ratio:var(--ar); background:var(--panel) }
+body.c11 .shot figcaption{ display:flex; gap:var(--s-3); margin-top:var(--s-3); font:400 13px/1.4 var(--font-text); color:var(--fg-2) }
+body.c11 .shot figcaption b{ flex:none; font-weight:500; font-variant-numeric:tabular-nums; color:var(--fg-mute) }
+body.c11 .reel__bar{ display:none }
+
+body.c11 .reel.is-pinned .reel__stage{ display:flex; align-items:center; height:100vh; padding:var(--nav-h) 0 var(--s-9); overflow:hidden }
+body.c11 .reel.is-pinned .reel__rail{ flex:none; display:flex; align-items:center; gap:clamp(40px, 5vw, 96px); width:max-content; padding-inline:var(--gutter); will-change:transform }
+body.c11 .reel.is-pinned .reel__intro{ flex:none; width:clamp(300px, 28vw, 460px); margin:0; padding:0 }
+body.c11 .reel.is-pinned .reel__title{ font-size:clamp(44px, 5.2vw, 88px) }
+body.c11 .reel.is-pinned .reel__hint{ display:inline-flex }
+body.c11 .reel.is-pinned .reel__view{ flex:none; overflow:visible; scroll-snap-type:none }
+body.c11 .reel.is-pinned .reel__track{ align-items:center; gap:clamp(24px, 3vw, 56px); padding:0 }
+body.c11 .reel.is-pinned .shot{ --fh:44vh; --ar:16 / 9 }
+body.c11 .reel.is-pinned .shot--tall{ --fh:min(52vh, 500px); --ar:4 / 5 }
+body.c11 .reel.is-pinned .shot--sm{ --fh:35vh; --ar:4 / 3 }
+body.c11 .reel.is-pinned .shot--xl{ --fh:60vh }
+body.c11 .reel.is-pinned .shot--wide{ --fh:46vh; --ar:2 / 1 }
+body.c11 .reel.is-pinned .shot--low{ align-self:flex-end }
+body.c11 .reel.is-pinned .shot--high{ align-self:flex-start }
+body.c11 .reel.is-pinned .reel__bar{ display:block; position:absolute; left:var(--gutter); bottom:var(--s-7); width:clamp(120px, 12vw, 200px); height:1px; background:var(--rule) }
+body.c11 .reel.is-pinned .reel__bar i{ position:absolute; inset:0; background:var(--key-glow); transform-origin:0 50% }
+
+/* ---------- 3. Films: two tall dark panels ---------- */
+body.c11 .films{ padding-block:var(--section) }
+body.c11 .head{ display:grid; justify-items:start; gap:var(--s-5); margin-bottom:clamp(40px, 6vw, 96px) }
+body.c11 .head__title{ margin-left:-.03em; font-size:clamp(40px, 6.2vw, 112px) }
+body.c11 .films__grid{ display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:var(--gutter) }
+body.c11 .film{ container:film / inline-size; display:flex; flex-direction:column; background:var(--panel) }
+body.c11 .film__media{ position:relative; aspect-ratio:4 / 3 }
+body.c11 .film__media[data-trailer]{ cursor:pointer }
+body.c11 .film__media > img{ transition:transform var(--dur-4) var(--ease-out) }
+body.c11 .film__media[data-trailer]:hover > img{ transform:scale(1.03) }
+body.c11 .film__media .play__disc{ position:absolute; left:clamp(16px, 2.4vw, 32px); bottom:clamp(16px, 2.4vw, 32px) }
+body.c11 .ph{ background:color-mix(in oklch, var(--ink) 87%, var(--white)); color:var(--fg-mute) }
+body.c11 .ph::before{ background:repeating-linear-gradient(135deg, transparent 0 14px, color-mix(in srgb, var(--white) 5%, transparent) 14px 15px) }
+body.c11 .ph__in{ display:grid; justify-items:center; gap:var(--s-4) }
+body.c11 .ph__in svg{ height:clamp(40px, 5vw, 64px); width:auto; color:color-mix(in oklch, var(--white) 34%, var(--ink)) }
+body.c11 .film__body{ display:flex; flex-direction:column; flex:1; gap:var(--s-6); padding:clamp(20px, 3vw, 44px) }
+body.c11 .film__top{ display:grid; justify-items:start; gap:var(--s-4) }
+body.c11 .film__title{ font-size:clamp(44px, 5.6vw, 96px) }
+body.c11 .credits{ display:grid; margin:0 }
+body.c11 .credits > div{ display:grid; grid-template-columns:minmax(0, 2fr) minmax(0, 3fr); align-items:baseline; gap:var(--s-4); padding-block:var(--s-3); border-top:1px solid var(--rule) }
+body.c11 .credits > div:last-child{ border-bottom:1px solid var(--rule) }
+body.c11 .credits dt{ font:500 var(--t-label)/1.3 var(--font-text); letter-spacing:var(--track-label); text-transform:uppercase; color:var(--fg-mute) }
+body.c11 .credits dd{ font:400 14px/1.4 var(--font-text); color:var(--white) }
+@container film (min-width: 580px){
+  body.c11 .credits{ grid-template-columns:repeat(3, auto); justify-content:space-between; gap:var(--s-5); padding-block:var(--s-5); border-block:1px solid var(--rule) }
+  body.c11 .credits > div, body.c11 .credits > div:last-child{ grid-template-columns:minmax(0, 1fr); align-content:start; gap:var(--s-2); padding:0; border:0 }
+}
+body.c11 .film__foot{ display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:var(--s-4); min-height:52px; margin-top:auto }
+body.c11 .partner{ display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:var(--s-3) var(--s-6); margin-top:var(--gutter); padding-block:var(--s-5); border-block:1px solid var(--rule) }
+body.c11 .partner b{ font:300 var(--t-h3)/1.1 var(--font-display); letter-spacing:-.02em }
+
+/* ---------- 4. Statement: one typographic moment ---------- */
+body.c11 .creed{ display:grid; align-content:center; min-height:100vh; min-height:100svh; padding-block:var(--section) }
+body.c11 .creed .label{ margin-bottom:clamp(28px, 4vw, 56px) }
+body.c11 .creed__text{ margin-left:-.04em; font:200 clamp(40px, 8.6vw, 140px)/1.02 var(--font-display); letter-spacing:-.045em }
+body.c11 .creed__text b{ font-weight:500 }
+
+body.c11 .head__stand{ max-width:30ch; font:300 var(--t-lead)/1.4 var(--font-display); color:var(--fg-2) }
+body.c11 .partners{ padding-block:var(--section); border-top:1px solid var(--rule) }
+
+
+/* ---------- Round 3 · the partners: founder first (left, wider), her partner second (right); stacked on phones, founder on top ---------- */
+/* her own Netflix series sits in her profile: it is a May6 Entertainment title, not a Zion Films one */
+@media (min-width:900px){
+}
+
+/* ---------- 6. New Voices ---------- */
+body.c11 .voices{ padding-block:var(--section); border-top:1px solid var(--rule) }
+body.c11 .voices__title{ margin:var(--s-6) 0 0 -.04em; font-size:clamp(52px, 9.4vw, 164px); line-height:.98; letter-spacing:-.045em }
+body.c11 .voices__row{ display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:var(--s-5) var(--s-6); margin-top:clamp(32px, 5vw, 72px) }
+body.c11 .voices__lead{ font:300 var(--t-lead)/1.4 var(--font-display); color:var(--fg-2) }
+
+/* ---------- Footer ---------- */
+body.c11 .foot{ padding-block:var(--s-9) calc(80px + var(--s-6)); border-top:1px solid var(--rule) }
+body.c11 .foot__top{ display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:var(--s-5) var(--s-6) }
+body.c11 .foot__logo{ flex:none; height:28px; width:auto }
+body.c11 .foot__line{ font:200 var(--t-h3)/1.1 var(--font-display); letter-spacing:-.03em }
+body.c11 .foot__links{ display:flex; flex-wrap:wrap; gap:0 clamp(20px, 3vw, 48px); margin-top:var(--s-8); padding-block:var(--s-3); border-block:1px solid var(--rule) }
+body.c11 .foot__links a{ display:inline-flex; align-items:center; min-height:44px; font:500 14px/1 var(--font-text); color:var(--fg-2); transition:color var(--dur-2) }
+body.c11 .foot__links a:hover{ color:var(--white) }
+body.c11 .foot__base{ display:flex; flex-wrap:wrap; justify-content:space-between; gap:var(--s-2) var(--s-6); margin-top:var(--s-5); font:400 13px/1.5 var(--font-text); color:var(--fg-mute) }
+
+/* ---------- Small screens ---------- */
+@media (max-width: 759px){
+  body.c11{ --nav-h:64px }
+  body.c11 .nav__links{ display:none }
+  body.c11 .nav__logo svg{ height:22px }
+  body.c11 .head__title{ font-size:clamp(38px, 10.8vw, 72px) }
+  body.c11 .films__grid{ grid-template-columns:minmax(0, 1fr) }
+  body.c11 .voices__title{ font-size:clamp(48px, 14vw, 104px) }
+  body.c11 .voices__row .btn{ width:100% }
+  body.c11 .foot__base{ flex-direction:column }
+}
+@media (max-width: 699px){
+  body.c11 .creed{ min-height:0 }
+  body.c11 .creed__text{ font-size:clamp(38px, 11.6vw, 80px) }
+}
+
+/* footer base line: stacked and left-aligned on narrow screens; on wide screens three columns, so the copyright sits exactly in the centre */
+body.c11 .foot__base{ display:grid; grid-template-columns:minmax(0, 1fr); justify-content:stretch; justify-items:start }
+@media (min-width:900px){
+  body.c11 .foot__base{ grid-template-columns:minmax(0, 1fr) auto minmax(0, 1fr); align-items:baseline }
+  body.c11 .foot__base p:nth-child(2){ justify-self:center }
+  body.c11 .foot__base p:nth-child(3){ justify-self:end }
+}
+
+/* ---------- Round 4 · the partners at equal weight: two equal columns, same picture size, same name size, three posters each ---------- */
+body.c11 .duo{ display:grid; gap:var(--s-8) }
+body.c11 .duo article{ display:grid; gap:var(--s-6); align-content:start; justify-items:start; min-width:0 }
+body.c11 .duo__two{ padding-top:var(--s-8); border-top:1px solid var(--rule) }
+body.c11 .duo__head{ display:grid; grid-template-columns:auto minmax(0, 1fr); align-items:center; gap:var(--s-5) }
+body.c11 .duo__pic{ width:clamp(88px, 9vw, 132px) }
+body.c11 .duo__pic .frame{ aspect-ratio:1 }
+body.c11 .duo__name{ margin-top:var(--s-3); font:300 clamp(26px, 2.9vw, 44px)/1.04 var(--font-display); letter-spacing:-.04em; text-wrap:balance }
+body.c11 .duo__role{ margin-top:var(--s-3); font:500 var(--t-small)/1.3 var(--font-text); color:var(--fg-mute) }
+body.c11 .duo__text{ display:grid; gap:var(--s-4); align-content:start }
+body.c11 .duo__lead{ max-width:40ch; font:400 var(--t-lead)/1.4 var(--font-text); color:var(--fg); text-wrap:pretty }
+body.c11 .duo__body{ max-width:52ch; color:var(--fg-2); text-wrap:pretty }
+body.c11 .duo__line{ max-width:34ch; font:300 var(--t-h3)/1.2 var(--font-display); letter-spacing:-.025em; color:var(--fg); text-wrap:balance }
+body.c11 .duo__posters{ display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:var(--s-4); width:100%; max-width:460px }
+body.c11 .duo__posters li{ display:grid; align-content:start }
+body.c11 .duo__posters .frame{ aspect-ratio:2/3 }
+body.c11 .duo__posters span{ margin-top:var(--s-3); font:500 12px/1.3 var(--font-text); letter-spacing:.08em; font-variant-numeric:tabular-nums; color:var(--fg-mute) }
+body.c11 .duo__posters b{ margin-top:4px; font:400 var(--t-small)/1.3 var(--font-text); color:var(--fg); text-wrap:balance }
+@media (min-width:900px){
+  body.c11 .duo{ grid-template-columns:repeat(2, minmax(0, 1fr)); grid-template-rows:repeat(4, auto); column-gap:0; row-gap:var(--s-6) }
+  body.c11 .duo article{ grid-row:1 / span 4; grid-template-rows:subgrid; row-gap:var(--s-6) }
+  body.c11 .duo__one{ padding-right:clamp(28px, 4vw, 72px) }
+  body.c11 .duo__two{ padding-top:0; border-top:0; padding-left:clamp(28px, 4vw, 72px); border-left:1px solid var(--rule) }
+}
+
+/* ---------- #Love on Netflix: the founder's Netflix series. The trailer card is shown whole (16:9), never cropped ---------- */
+body.c11 .nf{ padding-block:var(--section) }
+body.c11 .nf__in{ display:grid; gap:var(--s-6); align-items:center; width:100% }
+body.c11 .nf__media{ position:relative; display:block }
+body.c11 .nf__media .frame{ aspect-ratio:16/9 }
+body.c11 .nf__play{ position:absolute; right:clamp(12px, 2vw, 24px); bottom:clamp(12px, 2vw, 24px); display:grid; place-items:center; width:clamp(44px, 4.4vw, 64px); aspect-ratio:1; border-radius:50%; background:var(--white); color:var(--ink); transition:transform var(--dur-3) var(--ease-out) }
+body.c11 .nf__play svg{ width:22%; height:auto; margin-left:6%; fill:currentColor }
+body.c11 .nf__media:hover .nf__play{ transform:scale(1.1) }
+body.c11 .nf__title{ margin-top:var(--s-4); font:200 clamp(52px, 7.2vw, 120px)/.98 var(--font-display); letter-spacing:-.045em; color:var(--fg) }
+body.c11 .nf__lead{ margin-top:var(--s-5); font:400 var(--t-lead)/1.4 var(--font-text); color:var(--fg) }
+body.c11 .nf__credits{ margin-top:var(--s-3); max-width:44ch; color:var(--fg-2); text-wrap:pretty }
+body.c11 .nf__cta{ margin-top:var(--s-6) }
+body.c11 .nf__cta svg{ width:10px; height:auto; fill:currentColor }
+@media (min-width:900px){
+  body.c11 .nf__in{ grid-template-columns:minmax(0, 7fr) minmax(0, 5fr); gap:clamp(32px, 5vw, 88px) }
+}
+
+/* ---------- Round 5 · bigger portraits, sister concerns, Netflix links, small hover and reveal touches ---------- */
+body.c11 .duo__pic{ width:clamp(112px, 13vw, 190px) }
+body.c11 .duo__pic .frame > img, body.c11 .duo__posters .frame > img, body.c11 .nf__media .frame > img{ transition:transform .9s var(--ease-out) }
+body.c11 .duo__head:hover .duo__pic .frame > img{ transform:scale(1.05) }
+body.c11 .duo__posters{ list-style:none }
+body.c11 .duo__posters a{ display:grid; align-content:start; color:inherit; text-decoration:none; transition:transform var(--dur-3) var(--ease-out) }
+body.c11 .duo__posters a:hover{ transform:translateY(-6px) }
+body.c11 .duo__posters a:hover .frame > img{ transform:scale(1.05) }
+body.c11 .nf__media:hover .frame > img{ transform:scale(1.03) }
+body.c11 .nf__cta, body.c11 .btns{ display:flex; flex-wrap:wrap; align-items:center; gap:var(--s-3) }
+body.c11 .ext__a{ display:inline-block; transition:transform var(--dur-3) var(--ease-out) }
+body.c11 .ext:hover .ext__a{ transform:translate(3px, -3px) }
+body.c11 .kin{ display:grid; gap:var(--s-5); margin-top:var(--s-8); padding:clamp(20px, 3vw, 40px); border:1px solid var(--rule); border-radius:var(--r-1) }
+body.c11 .kin__line{ max-width:30ch; font:300 var(--t-h3)/1.2 var(--font-display); letter-spacing:-.025em; color:var(--fg); text-wrap:balance }
+body.c11 .kin__list{ display:grid; gap:var(--s-4); list-style:none }
+body.c11 .kin__list li{ display:grid; gap:6px; padding-top:var(--s-4); border-top:1px solid var(--rule) }
+body.c11 .kin__list b{ font:400 var(--t-lead)/1.2 var(--font-text); color:var(--fg) }
+body.c11 .kin__list span{ font:500 var(--t-small)/1.3 var(--font-text); color:var(--fg-mute) }
+@media (min-width:900px){
+  body.c11 .kin{ grid-template-columns:repeat(2, minmax(0, 1fr)); align-items:end; column-gap:clamp(32px, 5vw, 88px) }
+  body.c11 .kin > .label{ grid-column:1 / -1 }
+  body.c11 .kin__list{ grid-template-columns:repeat(2, minmax(0, 1fr)); gap:var(--s-6) }
+}
+
+/* ---------- Round 6 · sister companies as a quiet row of three names (no statement); Netflix button first, in Netflix red ---------- */
+body.c11 .kin{ display:grid; grid-template-columns:minmax(0, 1fr); gap:var(--s-4); align-items:start; margin-top:var(--s-8); padding:clamp(18px, 2.4vw, 28px) clamp(20px, 3vw, 40px) }
+body.c11 .kin__list{ display:grid; grid-template-columns:minmax(0, 1fr); gap:0 }
+body.c11 .kin__list li{ padding-block:var(--s-4) 0; margin-top:var(--s-4) }
+body.c11 .kin__list li:first-child{ margin-top:0 }
+body.c11 .kin__list b{ font:400 clamp(18px, 1rem + .4vw, 22px)/1.2 var(--font-text) }
+@media (min-width:700px){
+  body.c11 .kin{ grid-template-columns:minmax(0, 1fr) }
+  body.c11 .kin__list{ grid-template-columns:repeat(3, minmax(0, 1fr)); gap:var(--s-6) }
+  body.c11 .kin__list li{ margin-top:0 }
+}
+body.c11 .film__foot{ justify-content:flex-start }
+
+/* ==========================================================================
+   OPTION 4 · MARQUEE: the cover. The titles loop one at a time under the opening line.
+   Every picture is shown whole at 16:9; the frame is sized from the screen height so the
+   line, the picture, the title row and the tabs all fit on the first screen.
+   ========================================================================== */
+body.c11 .nav{ background:color-mix(in srgb, var(--ink) 76%, transparent); -webkit-backdrop-filter:saturate(140%) blur(18px); backdrop-filter:saturate(140%) blur(18px) }
+body.c11 .cover{ --w:min(100%, calc((100svh - var(--nav-h) - 410px) * 16 / 9)); display:grid; justify-items:center; align-content:center; gap:clamp(16px, 2.4svh, 28px);
+  min-height:100svh; padding:calc(var(--nav-h) + var(--s-4)) var(--gutter) clamp(72px, 9svh, 96px) }
+body.c11 .cover > *{ width:var(--w); min-width:min(100%, 320px) }
+body.c11 .cover__head{ display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:var(--s-2) var(--s-6) }
+body.c11 .cover__title{ margin-left:-.04em; font-size:clamp(40px, min(6vw, 9svh), 96px); line-height:.98; letter-spacing:-.045em }
+body.c11 .cover__sub{ font:400 var(--t-lead)/1.3 var(--font-text); color:var(--fg-2) }
+body.c11 .cover__slides{ display:grid }
+body.c11 .cover__slide{ grid-area:1 / 1; display:grid; gap:var(--s-5); align-content:start; opacity:0; visibility:hidden; transition:opacity .9s var(--ease-out), visibility 0s linear .9s }
+body.c11 .cover__slide.is-on{ opacity:1; visibility:visible; transition:opacity .9s var(--ease-out), visibility 0s }
+body.c11 .cover__art{ position:relative; display:block }
+body.c11 .cover__art .frame{ aspect-ratio:16/9; border-radius:var(--r-1) }
+body.c11 .cover__art .frame > img{ transform:scale(1.04); transition:transform 7s linear }
+body.c11 .cover__slide.is-on .cover__art .frame > img{ transform:scale(1) }
+body.c11 .cover__soon{ position:absolute; left:12px; bottom:12px; padding:7px 12px; border-radius:var(--r-pill); background:var(--white); color:var(--ink) }
+body.c11 .cover__meta{ display:flex; flex-wrap:wrap; align-items:end; justify-content:space-between; gap:var(--s-4) var(--s-6) }
+body.c11 .cover__name{ margin-top:var(--s-2); font-size:clamp(30px, 3.4vw, 52px); font-weight:300; letter-spacing:-.035em }
+body.c11 .cover__act{ display:flex; flex-wrap:wrap; align-items:center; gap:var(--s-3) }
+body.c11 .cover__tabs{ display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:var(--s-3) }
+body.c11 .cover__tab{ display:grid; justify-items:start; gap:8px; min-height:44px; padding-top:0; text-align:left; font:500 14px/1.2 var(--font-text); color:var(--fg-mute); transition:color var(--dur-2) }
+body.c11 .cover__tab span{ font-size:12px; letter-spacing:.08em; font-variant-numeric:tabular-nums }
+body.c11 .cover__tab:hover, body.c11 .cover__tab.is-on{ color:var(--fg) }
+body.c11 .cover__tab i{ position:relative; display:block; width:100%; height:2px; margin-bottom:6px; overflow:hidden; border-radius:var(--r-pill); background:var(--rule) }
+body.c11 .cover__tab i::after{ content:""; position:absolute; inset:0; background:var(--fg); transform:scaleX(0); transform-origin:0 50% }
+body.c11 .cover__tab.is-on i::after{ transform:scaleX(1) }
+body.c11 .cover.is-run .cover__tab.is-on i::after{ animation:c11-fill var(--hold, 6s) linear both }
+@keyframes c11-fill{ from{ transform:scaleX(0) } to{ transform:scaleX(1) } }
+@media (max-width:759px){
+  body.c11 .cover{ --w:100%; align-content:start; min-height:0; padding-top:calc(var(--nav-h) + var(--s-6)) }
+  body.c11 .cover__meta{ align-items:start; flex-direction:column }
+  body.c11 .cover__sub{ font-size:17px }
+}
+@media (prefers-reduced-motion: reduce){ body.c11 .cover__art .frame > img{ transform:none } }
+
+/* ---------- Round 7 · partners, lighter: picture beside the words, calmer type sizes, posters across the full column ---------- */
+body.c11 .duo{ row-gap:var(--s-5) }
+body.c11 .duo article{ row-gap:var(--s-5) }
+body.c11 .duo__pic{ width:clamp(104px, 28vw, 132px) }
+body.c11 .duo__name{ font:300 clamp(24px, 2.2vw, 34px)/1.08 var(--font-display); letter-spacing:-.03em }
+body.c11 .duo__text{ gap:var(--s-3) }
+body.c11 .duo__lead{ max-width:46ch; font:400 clamp(16px, .95rem + .2vw, 18px)/1.5 var(--font-text) }
+body.c11 .duo__body{ max-width:52ch; font-size:15px; line-height:1.6 }
+body.c11 .duo__line{ max-width:34ch; margin-top:var(--s-2); padding-left:var(--s-4); border-left:1px solid var(--rule); font:300 clamp(18px, 1rem + .35vw, 21px)/1.32 var(--font-display); letter-spacing:-.015em }
+body.c11 .duo__posters{ max-width:none; gap:var(--s-3) }
+body.c11 .duo__on{ margin-top:6px; font:500 12px/1.3 var(--font-text); font-style:normal; color:var(--fg-mute); transition:color var(--dur-2) }
+body.c11 .duo__posters a:hover .duo__on{ color:var(--fg) }
+@media (min-width:900px){
+  body.c11 .duo article{ grid-template-columns:clamp(140px, 13.5vw, 196px) minmax(0, 1fr); column-gap:clamp(20px, 2.4vw, 36px) }
+  body.c11 .duo__head{ display:contents }
+  body.c11 .duo__pic{ grid-column:1; grid-row:1 / span 2; width:100%; align-self:start }
+  body.c11 .duo__head > div{ grid-column:2; grid-row:1; align-self:end }
+  body.c11 .duo__text{ grid-column:2; grid-row:2 }
+  body.c11 .duo__posters{ grid-column:1 / -1; grid-row:3; margin-top:var(--s-3) }
+  body.c11 .duo__cta{ grid-column:1 / -1; grid-row:4 }
+}
+
+/* ---------- Cover, round 2: a bigger picture. Status sits on the picture as a capsule (in a corner the artwork leaves empty);
+   on wide screens the words move to a side column so the picture can take the full height of the screen. ---------- */
+body.c11 .cover{ --w:min(100%, calc((100svh - var(--nav-h) - 318px) * 16 / 9)) }
+body.c11 .cover__soon{ display:inline-flex; align-items:center; gap:8px; left:clamp(10px, 1.4vw, 18px); bottom:clamp(10px, 1.4vw, 18px) }
+body.c11 .cover__soon--r{ left:auto; right:clamp(10px, 1.4vw, 18px) }
+body.c11 .cover__soon .dot{ background:var(--key) }
+@media (min-width:1200px){
+  body.c11 .cover{ --side:clamp(300px, 25vw, 384px); --gap:clamp(28px, 3vw, 56px);
+    --img:min(calc(100vw - 2 * var(--gutter) - var(--side) - var(--gap) - 16px), calc((100svh - var(--nav-h) - 104px) * 16 / 9));
+    grid-template-columns:var(--img) var(--side); grid-template-rows:auto auto auto; gap:var(--s-5) var(--gap); justify-content:center; justify-items:stretch; align-content:center;
+    padding-bottom:var(--s-7) }
+  body.c11 .cover > *{ width:auto; min-width:0 }
+  body.c11 .cover__head{ grid-column:2; grid-row:1; display:block; z-index:1 }
+  body.c11 .cover__title{ font-size:clamp(46px, 4.4vw, 78px) }
+  body.c11 .cover__sub{ margin-top:var(--s-3); font-size:17px; line-height:1.4 }
+  body.c11 .cover__slides{ grid-column:1 / -1; grid-row:1 / -1; grid-template-columns:subgrid; grid-template-rows:subgrid; gap:var(--s-5) var(--gap) }
+  body.c11 .cover__slide{ grid-area:1 / 1 / -1 / -1; grid-template-columns:subgrid; grid-template-rows:subgrid; gap:var(--s-5) var(--gap) }
+  body.c11 .cover__art{ grid-column:1; grid-row:1 / -1; align-self:start }
+  body.c11 .cover__meta{ grid-column:2; grid-row:2; align-self:end; flex-direction:column; align-items:flex-start; gap:var(--s-5) }
+  body.c11 .cover__name{ font-size:clamp(34px, 3vw, 48px) }
+  body.c11 .cover__tabs{ grid-column:2; grid-row:3; grid-template-columns:minmax(0, 1fr); gap:0; z-index:1 }
+  body.c11 .cover__tab{ grid-template-columns:auto minmax(0, 1fr); align-items:center; column-gap:12px; row-gap:0; min-height:46px; padding-bottom:6px }
+  body.c11 .cover__tab i{ grid-column:1 / -1; margin-bottom:10px; height:1px }
+}
+@media (max-width:759px){ body.c11 .cover__soon{ gap:6px; padding:5px 10px; font-size:10px } body.c11 .cover__soon .dot{ width:6px; height:6px } }
+
+/* ---------- Star rows and the #Love poster ---------- */
+body.c11 .nf__media .frame{ aspect-ratio:2/3 }
+body.c11 .nf__media{ width:min(100%, 46vw, 300px) }
+body.c11 .nf__in, body.c11 .nf__text{ min-width:0 }
+body.c11 .nf__text .stars{ margin-top:var(--s-5) }
+@media (min-width:900px){
+  body.c11 .nf__in{ grid-template-columns:auto minmax(0, 1fr); justify-content:center }
+  body.c11 .nf__media{ width:clamp(260px, 30vw, 440px) }
+}
+body.c11 .film__body .stars{ padding-block:var(--s-5); border-block:1px solid var(--rule) }
+body.c11 .film__body{ min-width:0 }
+@media (min-width:900px){
+  body.c11 .film__body .stars{ --pic:clamp(44px, 3.6vw, 52px); gap:clamp(4px, .7vw, 10px) }
+  body.c11 .film__body .stars li{ width:calc(var(--pic) + 18px) }
+  body.c11 .film__body .stars b{ font-size:12px }
+  body.c11 .film__body .stars li > span:last-child{ font-size:11px }
+}
